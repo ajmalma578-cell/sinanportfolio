@@ -504,19 +504,19 @@ export function Projects(_props: ProjectsProps) {
           </div>
         </div>
 
-        {/* 3D Coverflow Gallery - Perfected Desktop Card Dimensions & Spacing */}
-        <div className="relative w-full items-center justify-center h-[460px] lg:h-[480px] perspective-[1500px] overflow-visible">
+        {/* Premium 3D Spotlight Project Gallery (Desktop & Tablet) */}
+        <div className="relative w-full items-center justify-center h-[520px] lg:h-[560px] perspective-[1600px] overflow-visible flex">
           {COVERFLOW_PROJECTS.map((project, idx) => {
             const relativeOffset = useTransform(smoothProgress, (val) => {
               const currentPos = val * (COVERFLOW_PROJECTS.length - 1);
               return idx - currentPos;
             });
 
-            const x = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], ['-115%', '-56%', '0%', '56%', '115%']);
-            const scale = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [0.75, 0.84, 1.04, 0.84, 0.75]);
-            const rotateY = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [28, 19, 0, -19, -28]);
-            const opacity = useTransform(relativeOffset, [-1.8, -1, 0, 1, 1.8], [0.2, 0.55, 1, 0.55, 0.2]);
-            const zIndex = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [1, 5, 30, 5, 1]);
+            const x = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], ['-125%', '-60%', '0%', '60%', '125%']);
+            const scale = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [0.72, 0.78, 1.02, 0.78, 0.72]);
+            const rotateY = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [20, 14, 0, -14, -20]);
+            const opacity = useTransform(relativeOffset, [-1.8, -1, 0, 1, 1.8], [0.2, 0.6, 1, 0.6, 0.2]);
+            const zIndex = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [1, 10, 40, 10, 1]);
 
             const isActive = activeIndex === idx;
 
@@ -530,13 +530,21 @@ export function Projects(_props: ProjectsProps) {
                   opacity,
                   zIndex,
                 }}
-                className="absolute top-0 w-[380px] sm:w-[410px] lg:w-[430px] cursor-pointer will-change-transform"
+                className="absolute top-0 w-[420px] lg:w-[560px] cursor-pointer will-change-transform"
                 onClick={() => setSelectedProject(project)}
               >
+                {/* Subtle Yellow Ambient Lighting behind Active Center Card */}
+                {isActive && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-6 bg-[#FFD600]/12 blur-3xl rounded-[2.5rem] pointer-events-none -z-10"
+                  />
+                )}
+
                 <div
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-5 lg:p-6 text-left transition-colors duration-300 shadow-2xl h-[450px] ${
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 lg:p-8 text-left transition-colors duration-300 shadow-2xl h-[510px] lg:h-[540px] ${
                     isActive
-                      ? 'border-[#FFD600] shadow-[0_24px_65px_rgba(255,214,0,0.24)]'
+                      ? 'border-[#FFD600] shadow-[0_28px_80px_rgba(255,214,0,0.3)]'
                       : 'border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.8)]'
                   }`}
                 >
@@ -550,19 +558,19 @@ export function Projects(_props: ProjectsProps) {
                   )}
 
                   <div>
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2 font-mono text-[11px] font-bold text-[#FFD600] tabular-nums">
+                    <div className="mb-4 flex items-center justify-between gap-2">
+                      <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2.5 font-mono text-xs font-bold text-[#FFD600] tabular-nums">
                         {project.number}
                       </span>
 
                       <span
-                        className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-300 ${
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300 ${
                           isActive
                             ? 'border-[#FFD600] bg-[#FFD600] text-[#050505]'
                             : 'border-white/15 bg-[#050505] text-[#FFFFFF]'
                         }`}
                       >
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
 
@@ -570,27 +578,27 @@ export function Projects(_props: ProjectsProps) {
                       <IllustrativeDashboardMockup project={project} />
                     </div>
 
-                    <div className="mt-4">
+                    <div className="mt-5">
                       <h3
                         style={{ fontFamily: 'var(--font-cyber)' }}
-                        className="text-lg font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
+                        className="text-xl font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
                       >
                         {project.title}
                       </h3>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#FFD600] uppercase tracking-wider">
+                      <p className="mt-1 font-mono text-xs text-[#FFD600] uppercase tracking-wider">
                         {project.category}
                       </p>
-                      <p className="mt-2 text-xs leading-[1.6] text-[#999999] line-clamp-2">
+                      <p className="mt-2.5 text-xs sm:text-sm leading-[1.65] text-[#999999] line-clamp-2">
                         {project.oneLineDescription}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
+                  <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-4">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-white/10 bg-[#050505] px-2 py-0.5 font-mono text-[9px] font-medium tracking-[0.1em] text-[#999999]"
+                        className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#999999]"
                       >
                         {tech}
                       </span>
@@ -648,40 +656,40 @@ export function Projects(_props: ProjectsProps) {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 35, scale: 0.96 }}
+                initial={{ opacity: 0, y: 40, scale: 0.95 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.6, delay: 0.05, ease: EDITORIAL_EASE }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.65, delay: index * 0.08, ease: EDITORIAL_EASE }}
                 onClick={() => setSelectedProject(project)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-[#101010] p-5 cursor-pointer shadow-lg transition-all duration-300 ${
-                  isCardActive ? 'border-[#FFD600]/80 shadow-[0_15px_35px_rgba(255,214,0,0.15)]' : 'border-white/10'
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 cursor-pointer shadow-xl transition-all duration-300 ${
+                  isCardActive ? 'scale-[1.02] border-[#FFD600] shadow-[0_20px_50px_rgba(255,214,0,0.22)]' : 'border-white/10'
                 }`}
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2 font-mono text-[11px] font-bold text-[#FFD600] tabular-nums">
+                    <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2.5 font-mono text-xs font-bold text-[#FFD600] tabular-nums">
                       {project.number}
                     </span>
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#050505] text-[#FFFFFF]">
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050505] text-[#FFFFFF]">
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
 
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-white/10 bg-[#080808]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#080808]">
                     <IllustrativeDashboardMockup project={project} />
                   </div>
 
                   <div className="mt-5">
                     <h3
                       style={{ fontFamily: 'var(--font-cyber)' }}
-                      className="text-lg font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
+                      className="text-xl font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
                     >
                       {project.title}
                     </h3>
                     <p className="mt-1 font-mono text-xs text-[#FFD600] uppercase tracking-wider">
                       {project.category}
                     </p>
-                    <p className="mt-2.5 text-xs leading-[1.65] text-[#999999]">
+                    <p className="mt-2.5 text-xs sm:text-sm leading-[1.65] text-[#999999]">
                       {project.oneLineDescription}
                     </p>
                   </div>
@@ -691,7 +699,7 @@ export function Projects(_props: ProjectsProps) {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[9.5px] font-medium tracking-[0.1em] text-[#999999]"
+                      className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#999999]"
                     >
                       {tech}
                     </span>
