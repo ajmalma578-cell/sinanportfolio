@@ -114,13 +114,12 @@ export const PORTFOLIO_DATA = {
       period: 'January 2026 — November',
       location: 'Software Engineering',
       summary:
-        'Contributing to production backend architecture, API integrations, and full-stack internal and client-facing web platforms using Python, Django, FastAPI, and PostgreSQL.',
+        'Developing reliable backend systems, REST APIs and database-driven applications using Python, Django, FastAPI and PostgreSQL.',
       responsibilities: [
-        'Architecting and developing backend modules, RESTful APIs, and scalable business workflows using Python, Django, and FastAPI.',
-        'Designing relational database schemas, managing migrations, and refining data access patterns in PostgreSQL.',
-        'Integrating external platforms including the WhatsApp Business Cloud API and Gemini AI to power automated messaging and intelligent evaluation workflows.',
-        'Implementing strict file validation pipelines, structured metadata storage, and full CRUD management interfaces with clean separation of concerns.',
-        'Collaborating closely across backend and frontend layers to ensure responsive interfaces, dependable error handling, and maintainable code quality.',
+        'Architecting and developing backend modules, RESTful APIs and scalable business workflows.',
+        'Designing relational database schemas, managing migrations and optimizing PostgreSQL data access.',
+        'Integrating WhatsApp Business Cloud API for automated customer communication and workflow automation.',
+        'Building dynamic web interfaces and secure document management workflows.',
       ],
       stack: ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'REST APIs', 'Gemini AI'],
     },
