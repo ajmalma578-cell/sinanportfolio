@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Geist", sans-serif;
+  --font-cyber: "Orbitron", "Space Grotesk", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #050505;
+  --color-midnight: #0A0A0A;
+  --color-graphite: #121212;
+  --color-silver: #A0A0A0;
+  --color-pure: #FFFFFF;
+  --color-electric: #FFD600;
+  --color-muted-blue: #8F7800;
+  --color-cyber-black: #050505;
+  --color-cyber-yellow: #FFD600;
+  --color-cyber-gold: #E6BD00;
+  --color-cyber-border: #8F7800;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #050505;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(255, 214, 0, 0.28);
+    color: #FFFFFF;
+  }
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262208;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8F7800;
+}
+
+/* Subtle luxury architectural noise & grid helpers */
+.bg-obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(143, 120, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 120, 0, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.hairline-border {
+  border-color: rgba(143, 120, 0, 0.22);
+}
+
+.hairline-border-strong {
+  border-color: rgba(255, 214, 0, 0.35);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light sweep keyframe for cinematic intro */
+@keyframes yellowSweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-blue-sweep {
+  animation: yellowSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Seamless infinite horizontal technology marquees */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 34s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-blue-sweep,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
