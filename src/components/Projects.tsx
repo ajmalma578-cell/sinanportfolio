@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   useScroll,
@@ -8,14 +7,6 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
-import {
-  Bot,
-  ExternalLink,
-  FileCheck2,
-  FolderKanban,
-  Workflow,
-  X,
-} from 'lucide-react';
 import { EDITORIAL_EASE } from './Reveal';
 
 /* ==========================================================================
@@ -272,167 +263,18 @@ function IllustrativeDashboardMockup({ project, slideIndex = 0 }: DashboardMocku
 }
 
 /* ==========================================================================
-   PROJECT DETAIL MODAL
+   DIRECT EXTERNAL LINK HELPER (ONLY FOR PROJECTS WITH A REAL LIVE URL)
    ========================================================================== */
 
-interface ProjectDetailModalProps {
-  project: ProjectItem | null;
-  onClose: () => void;
-}
-
-export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    if (!project) return;
-    setActiveSlide(0);
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [project, onClose]);
-
-  return (
-    <AnimatePresence>
-      {project && (
-        <motion.div
-          key="coverflow-project-detail-modal"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-          className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#050505]/92 p-4 backdrop-blur-md sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) onClose();
-          }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 15, scale: 0.98 }}
-            transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-            className="relative w-full max-w-[840px] overflow-hidden rounded-2xl border border-[#FFD600]/30 bg-[#101010] shadow-2xl"
-          >
-            {/* Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#050505] px-6 py-4">
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="rounded border border-[#FFD600]/45 bg-[#101010] px-2 py-0.5 font-bold text-[#FFD600]">
-                  {project.number}
-                </span>
-                <span className="text-[#FFD600] uppercase tracking-wider">{project.category}</span>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-[#101010] text-[#FFFFFF] hover:border-[#FFD600] hover:text-[#FFD600]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="space-y-6 p-6 sm:p-8">
-              <div>
-                <h2
-                  style={{ fontFamily: 'var(--font-cyber)' }}
-                  className="text-2xl font-extrabold tracking-[0.03em] text-[#FFFFFF] uppercase sm:text-3xl"
-                >
-                  {project.title}
-                </h2>
-                <p className="mt-2 text-sm text-[#999999]">{project.oneLineDescription}</p>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {project.technologies.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded border border-white/15 bg-[#050505] px-2.5 py-1 font-mono text-[10px] text-[#FFD600]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              {/* Mockup Preview Switcher */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between font-mono text-[10px] text-[#999999]">
-                  <span>SCREENSHOT PREVIEWS</span>
-                  <div className="flex gap-1">
-                    {project.galleryLabels.map((lbl, idx) => (
-                      <button
-                        key={lbl}
-                        type="button"
-                        onClick={() => setActiveSlide(idx)}
-                        className={`cursor-pointer rounded px-2 py-0.5 ${
-                          activeSlide === idx
-                            ? 'bg-[#FFD600] text-[#050505] font-bold'
-                            : 'bg-[#050505] text-[#999999] border border-white/10'
-                        }`}
-                      >
-                        0{idx + 1}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#050505]">
-                  <IllustrativeDashboardMockup project={project} slideIndex={activeSlide} />
-                </div>
-                <p className="font-mono text-[10px] text-[#FFD600]">{project.galleryLabels[activeSlide]}</p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-white/10 bg-[#050505] p-4">
-                  <h4 className="font-mono text-xs text-[#FFD600] uppercase">Overview</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#999999]">{project.placeholderOverview}</p>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-[#050505] p-4">
-                  <h4 className="font-mono text-xs text-[#FFD600] uppercase">Objective</h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#999999]">{project.placeholderObjective}</p>
-                </div>
-              </div>
-
-              {/* Key Features */}
-              <div>
-                <h4 className="font-mono text-xs text-[#FFD600] uppercase mb-3">Key Features</h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {project.placeholderFeatures.map((feat) => (
-                    <div key={feat.title} className="rounded-lg border border-white/10 bg-[#050505] p-3">
-                      <p className="font-display text-sm font-medium text-[#FFFFFF]">{feat.title}</p>
-                      <p className="mt-1 text-xs text-[#999999]">{feat.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {project.demoUrl && (
-                <div className="pt-4 border-t border-white/10 flex justify-end">
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#FFD600] px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#050505] uppercase hover:bg-[#E6BD00]"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    <span>Visit Live Site</span>
-                  </a>
-                </div>
-              )}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+function openProjectLiveSite(project: ProjectItem): void {
+  if (!project.demoUrl) return;
+  const link = document.createElement('a');
+  link.href = project.demoUrl;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }
 
 /* ==========================================================================
@@ -445,7 +287,6 @@ interface MobileStickyProjectCardProps {
   total: number;
   isCardActive: boolean;
   scrollProgress: MotionValue<number>;
-  onSelect: (project: ProjectItem) => void;
 }
 
 function MobileStickyProjectCard({
@@ -454,7 +295,6 @@ function MobileStickyProjectCard({
   total,
   isCardActive,
   scrollProgress,
-  onSelect,
 }: MobileStickyProjectCardProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -466,6 +306,8 @@ function MobileStickyProjectCard({
     [scaleStart, 1],
     [1, prefersReducedMotion ? 1 : targetScale]
   );
+
+  const hasLiveUrl = Boolean(project.demoUrl);
 
   return (
     <div
@@ -480,8 +322,10 @@ function MobileStickyProjectCard({
           scale: stickyScale,
           transformOrigin: 'top center',
         }}
-        onClick={() => onSelect(project)}
-        className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 cursor-pointer shadow-xl transition-colors duration-300 will-change-transform ${
+        onClick={hasLiveUrl ? () => openProjectLiveSite(project) : undefined}
+        className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 shadow-xl transition-colors duration-300 will-change-transform ${
+          hasLiveUrl ? 'cursor-pointer' : 'cursor-default'
+        } ${
           isCardActive
             ? 'border-[#FFD600] shadow-[0_20px_50px_rgba(255,214,0,0.22)]'
             : 'border-white/10'
@@ -539,7 +383,6 @@ export interface ProjectsProps {
 }
 
 export function Projects(_props: ProjectsProps) {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mobileContainerRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -688,6 +531,7 @@ export function Projects(_props: ProjectsProps) {
 
               const isActive = activeIndex === idx;
               const isVisibleNeighbor = Math.abs(idx - activeIndex) <= 1;
+              const hasLiveUrl = Boolean(project.demoUrl);
 
               return (
                 <motion.div
@@ -700,8 +544,10 @@ export function Projects(_props: ProjectsProps) {
                     zIndex,
                     pointerEvents: isVisibleNeighbor ? 'auto' : 'none',
                   }}
-                  className="absolute top-1/2 -translate-y-1/2 w-[400px] lg:w-[540px] cursor-pointer will-change-transform"
-                  onClick={() => setSelectedProject(project)}
+                  className={`absolute top-1/2 -translate-y-1/2 w-[400px] lg:w-[540px] will-change-transform ${
+                    hasLiveUrl ? 'cursor-pointer' : 'cursor-default'
+                  }`}
+                  onClick={hasLiveUrl ? () => openProjectLiveSite(project) : undefined}
                 >
                   {/* Subtle Yellow Ambient Lighting behind Active Center Card */}
                   {isActive && (
@@ -821,18 +667,11 @@ export function Projects(_props: ProjectsProps) {
                 total={COVERFLOW_PROJECTS.length}
                 isCardActive={mobileActiveIndex === index}
                 scrollProgress={smoothMobileProgress}
-                onSelect={setSelectedProject}
               />
             ))}
           </div>
         </div>
       </div>
-
-      {/* Project Detail Modal */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 }
