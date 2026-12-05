@@ -21,7 +21,7 @@ export interface ProjectItem {
   oneLineDescription: string;
   technologies: string[];
   imageUrl?: string;
-  mockupVariant: 'nexus-saas' | 'docflow-app' | 'candidate-ai' | 'valence-lab' | 'netcon-enterprise' | 'bilomio-brand';
+  mockupVariant: 'nexus-saas' | 'docflow-app' | 'candidate-ai' | 'valence-lab' | 'netcon-enterprise' | 'bilomio-brand' | 'ajmal-portfolio' | 'jamia-portal';
   placeholderOverview: string;
   placeholderObjective: string;
   placeholderFeatures: {
@@ -225,6 +225,66 @@ export const COVERFLOW_PROJECTS: ProjectItem[] = [
     ],
     demoUrl: 'https://bilomio.netlify.app/',
   },
+  {
+    id: 'mohammed-ajmal-portfolio',
+    number: '07',
+    title: 'AJMAL PORTFOLIO',
+    category: 'CREATIVE DESIGNER & DIGITAL PORTFOLIO',
+    oneLineDescription:
+      'A digital experience portfolio crafted to make brands unforgettable with pixel-perfect interactive storytelling and purposeful design.',
+    technologies: ['HTML5', 'CSS3', 'JAVASCRIPT'],
+    imageUrl: '/assets/aistudio/Screenshot_2026-12-05_162516_e0acdfe0.png',
+    mockupVariant: 'ajmal-portfolio',
+    placeholderOverview:
+      'An interactive creative designer portfolio engineered for Mohammed Ajmal MA, featuring floating interactive badges, multi-language support, and smooth dark-mode aesthetics.',
+    placeholderObjective:
+      'Showcase brand-focused digital experiences with engaging typography, interactive motion, and direct project inquiry flows.',
+    placeholderFeatures: [
+      {
+        title: 'Interactive Hero Canvas',
+        detail: 'Dynamic floating callout tags and bold typographic hierarchy.',
+      },
+      {
+        title: 'Responsive Portfolio Showcase',
+        detail: 'Seamless navigation, CV access, and project initiation workflows.',
+      },
+    ],
+    galleryLabels: [
+      '01 // CREATIVE HERO INTERFACE',
+      '02 // INTERACTIVE PORTFOLIO SHOWCASE',
+    ],
+    demoUrl: 'https://mohammedajmal-ma-portfolio.netlify.app/',
+  },
+  {
+    id: 'jamia-imam-navavi-platform',
+    number: '08',
+    title: 'JAMIA IMAM NAVAVI',
+    category: 'EDUCATIONAL INSTITUTION & ACADEMIC PORTAL',
+    oneLineDescription:
+      'An academic institution platform dedicated to scholarship, academic excellence, classes, research and admission enquiries.',
+    technologies: ['REACT', 'JAVASCRIPT', 'CSS3'],
+    imageUrl: '/assets/aistudio/Screenshot_2026-12-05_162655_e7fcaa50.png',
+    mockupVariant: 'jamia-portal',
+    placeholderOverview:
+      'A comprehensive institutional web portal built for Jamia Imam Navavi (RA), featuring academic program showcases, campus facilities, research publications, and online admission enquiry workflows.',
+    placeholderObjective:
+      'Provide students, faculty, and prospective applicants with an accessible, modern digital portal for academics and admissions.',
+    placeholderFeatures: [
+      {
+        title: 'Academic & Research Showcase',
+        detail: 'Structured navigation across classes, campus facilities, and scholarly research.',
+      },
+      {
+        title: 'Online Admission Enquiry',
+        detail: 'Streamlined admission information and direct applicant enquiry workflows.',
+      },
+    ],
+    galleryLabels: [
+      '01 // INSTITUTIONAL HERO INTERFACE',
+      '02 // ACADEMICS & ADMISSION PORTAL',
+    ],
+    demoUrl: 'https://jamiademo.vercel.app/',
+  },
 ];
 
 /* ==========================================================================
@@ -356,17 +416,6 @@ function MobileStickyProjectCard({
               {project.oneLineDescription}
             </p>
           </div>
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-4">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#999999]"
-            >
-              {tech}
-            </span>
-          ))}
         </div>
       </motion.article>
     </div>
@@ -598,17 +647,6 @@ export function Projects(_props: ProjectsProps) {
                           {project.oneLineDescription}
                         </p>
                       </div>
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[9.5px] font-medium tracking-[0.1em] text-[#999999]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
                     </div>
                   </div>
                 </motion.div>

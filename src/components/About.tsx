@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../config/portfolio';
+import { CinematicPortrait } from './CinematicPortrait';
 
 export function About() {
   const { about } = PORTFOLIO_DATA;
@@ -7,7 +8,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-t border-white/10 bg-[#000000] py-24 sm:py-32 md:py-40"
+      className="relative overflow-hidden border-t border-white/10 bg-[#050505] py-24 sm:py-32 md:py-40"
     >
       <div className="relative z-10 mx-auto max-w-[1280px] px-6 lg:px-10">
         
@@ -25,29 +26,12 @@ export function About() {
         {/* Unified Editorial Canvas */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* PORTRAIT — Matching pure black background with clean bottom edge (minimal blur) */}
+          {/* PORTRAIT — 8-Second Cinematic Animated Portrait Preserving Exact Photograph & Black Hoodie */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-start">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[380px] sm:max-w-[420px] md:max-w-[450px] lg:max-w-none"
-            >
-              <div 
-                className="relative w-full overflow-hidden"
-                style={{
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
-                  maskImage: 'linear-gradient(to bottom, black 88%, transparent 100%)',
-                }}
-              >
-                <img
-                  src="/assets/aistudio/image_34c73fe3.png"
-                  alt="Mohammed Sinan NA"
-                  className="w-full h-auto object-cover object-bottom select-none pointer-events-none"
-                />
-              </div>
-            </motion.div>
+            <CinematicPortrait
+              src="/assets/aistudio/image_34c73fe3.png"
+              alt="Mohammed Sinan NA"
+            />
           </div>
 
           {/* CONTENT COMPOSITION */}
