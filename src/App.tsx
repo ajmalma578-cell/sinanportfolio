@@ -74,11 +74,11 @@ export default function App() {
             onExploreWork={() => scrollToTarget('#works')}
             onNavigate={scrollToTarget}
           />
-          <About />
           <Experience />
           <TechEcosystem />
           <Projects onInquire={() => scrollToTarget('#contact')} />
           <Education />
+          <About />
         </main>
 
         <Contact onBackToTop={handleBackToTop} />

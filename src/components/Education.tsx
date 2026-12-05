@@ -16,7 +16,7 @@ export function Education() {
             <Reveal>
               <div className="flex items-center gap-4">
                 <span className="font-mono text-xs tracking-[0.2em] text-[#FFD600] tabular-nums">
-                  05
+                  04
                 </span>
                 <span className="h-px w-8 bg-[#8F7800]/45" aria-hidden="true" />
                 <span className="font-mono text-xs tracking-[0.2em] text-[#A0A0A0] uppercase">

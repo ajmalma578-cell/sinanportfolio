@@ -14,7 +14,7 @@ export function About() {
         {/* Section Index */}
         <div className="flex items-center gap-4 mb-16 sm:mb-24">
           <span className="font-mono text-xs tracking-[0.2em] text-[#FFD600] tabular-nums">
-            01
+            05
           </span>
           <span className="h-px w-8 bg-white/20" aria-hidden="true" />
           <span className="font-mono text-xs tracking-[0.2em] text-[#999999] uppercase">
@@ -98,7 +98,7 @@ export function About() {
                 {about.currentPosition.company}
               </p>
               <p className="mt-1 font-mono text-xs tracking-wider text-[#999999]">
-                January 2026 — November
+                {about.currentPosition.period}
               </p>
             </motion.div>
 

@@ -72,7 +72,8 @@ export const PORTFOLIO_DATA = {
     phone: '+91 80897 19497',
     linkedinUrl: 'https://www.linkedin.com/in/mohammed-sinanvmd',
     linkedinHandle: 'linkedin.com/in/mohammed-sinanvmd',
-    cvFileName: 'Mohammed_Sinan_NA_CV.pdf',
+    cvFileName: 'MohammedSinan_NA_CV.pdf',
+    cvUrl: '/assets/aistudio/MohammedSinan_NA_f4ed1196.pdf',
   },
 
   about: {
@@ -102,7 +103,7 @@ export const PORTFOLIO_DATA = {
     currentPosition: {
       role: 'Software Developer Intern',
       company: 'Cieso Hubots Private Limited',
-      period: 'January 2026 — November',
+      period: 'January 2026 — November 2026',
     },
   },
 
@@ -110,9 +111,9 @@ export const PORTFOLIO_DATA = {
     {
       id: 'cieso-hubots',
       role: 'Software Developer Intern',
-      company: 'Cieso Hubots Private Limited',
-      period: 'January 2026 — November',
-      location: 'Software Engineering',
+      company: 'Cieso Hubots Private Limited, Kerala, India',
+      period: 'January 2026 — November 2026',
+      location: 'Kerala, India',
       summary:
         'Developing reliable backend systems, REST APIs and database-driven applications using Python, Django, FastAPI and PostgreSQL.',
       responsibilities: [

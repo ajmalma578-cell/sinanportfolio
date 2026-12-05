@@ -893,7 +893,7 @@ export function TechEcosystem() {
                 <div className="flex items-center gap-2 sm:gap-3">
                   <span className="h-1.5 w-1.5 bg-[#FFD600] shadow-[0_0_8px_#FFD600]" />
                   <span className="font-mono text-[9.5px] font-semibold tracking-[0.2em] text-[#FFD600] uppercase sm:text-[11px] sm:tracking-[0.24em]">
-                    03 / TECHNICAL EXPERTISE
+                    02 / TECHNICAL EXPERTISE
                   </span>
                 </div>
 

@@ -5,10 +5,10 @@ import { downloadPortfolioCV } from '../utils/cvGenerator';
 import { EDITORIAL_EASE } from './Reveal';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Stack', href: '#technology' },
   { label: 'Works', href: '#works' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 

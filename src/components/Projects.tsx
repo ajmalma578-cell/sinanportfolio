@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import {
-  ArrowUpRight,
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
+import {
   Bot,
   ExternalLink,
   FileCheck2,
@@ -23,7 +30,7 @@ export interface ProjectItem {
   oneLineDescription: string;
   technologies: string[];
   imageUrl?: string;
-  mockupVariant: 'nexus-saas' | 'docflow-app' | 'candidate-ai' | 'valence-lab' | 'netcon-enterprise';
+  mockupVariant: 'nexus-saas' | 'docflow-app' | 'candidate-ai' | 'valence-lab' | 'netcon-enterprise' | 'bilomio-brand';
   placeholderOverview: string;
   placeholderObjective: string;
   placeholderFeatures: {
@@ -196,6 +203,36 @@ export const COVERFLOW_PROJECTS: ProjectItem[] = [
       '02 // DATA CENTER SOLUTIONS',
     ],
     demoUrl: 'https://netconenterprise.com/',
+  },
+  {
+    id: 'bilomio-brand-platform',
+    number: '06',
+    title: 'BILOMIO',
+    category: 'ARTISANAL BRAND & PRODUCT PLATFORM',
+    oneLineDescription:
+      'Bilomio is a multipurpose brand built around creativity, quality, purpose and meaningful experiences, showcasing signature creations.',
+    technologies: ['HTML5', 'CSS3', 'JAVASCRIPT'],
+    imageUrl: '/assets/aistudio/Screenshot_2026-12-05_154837_482a6ed4.png',
+    mockupVariant: 'bilomio-brand',
+    placeholderOverview:
+      'A modern brand and product showcase platform crafted for Bilomio, highlighting artisanal chocolate brownies sweetened with raw cold-extracted honey.',
+    placeholderObjective:
+      'Deliver a warm, high-converting storytelling and product ordering experience with responsive interactive product highlights.',
+    placeholderFeatures: [
+      {
+        title: 'Signature Product Showcase',
+        detail: 'Interactive presentation for artisanal honey brownies and dates chocolate creations.',
+      },
+      {
+        title: 'Purpose-Driven Brand Experience',
+        detail: 'Clean editorial layout emphasizing ingredient transparency and direct ordering workflows.',
+      },
+    ],
+    galleryLabels: [
+      '01 // SIGNATURE CREATION HERO',
+      '02 // ARTISANAL PRODUCT SHOWCASE',
+    ],
+    demoUrl: 'https://bilomio.netlify.app/',
   },
 ];
 
@@ -399,6 +436,100 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 }
 
 /* ==========================================================================
+   MOBILE STACKED STICKY CARD WRAPPER (PRESERVES 100% IDENTICAL CARD UI)
+   ========================================================================== */
+
+interface MobileStickyProjectCardProps {
+  project: ProjectItem;
+  index: number;
+  total: number;
+  isCardActive: boolean;
+  scrollProgress: MotionValue<number>;
+  onSelect: (project: ProjectItem) => void;
+}
+
+function MobileStickyProjectCard({
+  project,
+  index,
+  total,
+  isCardActive,
+  scrollProgress,
+  onSelect,
+}: MobileStickyProjectCardProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  const scaleStart = index / total;
+  const targetScale = Math.max(0.88, 1 - (total - 1 - index) * 0.03);
+
+  const stickyScale = useTransform(
+    scrollProgress,
+    [scaleStart, 1],
+    [1, prefersReducedMotion ? 1 : targetScale]
+  );
+
+  return (
+    <div
+      className="sticky pb-6 last:pb-0"
+      style={{
+        top: `${76 + index * 12}px`,
+        zIndex: index + 1,
+      }}
+    >
+      <motion.article
+        style={{
+          scale: stickyScale,
+          transformOrigin: 'top center',
+        }}
+        onClick={() => onSelect(project)}
+        className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 cursor-pointer shadow-xl transition-colors duration-300 will-change-transform ${
+          isCardActive
+            ? 'border-[#FFD600] shadow-[0_20px_50px_rgba(255,214,0,0.22)]'
+            : 'border-white/10'
+        }`}
+      >
+        <div>
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2.5 font-mono text-xs font-bold text-[#FFD600] tabular-nums">
+              {project.number}
+            </span>
+          </div>
+
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#080808]">
+            <IllustrativeDashboardMockup project={project} />
+          </div>
+
+          <div className="mt-5">
+            <h3
+              style={{ fontFamily: 'var(--font-cyber)' }}
+              className="text-xl font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
+            >
+              {project.title}
+            </h3>
+            <p className="mt-1 font-mono text-xs text-[#FFD600] uppercase tracking-wider">
+              {project.category}
+            </p>
+            <p className="mt-2.5 text-xs sm:text-sm leading-[1.65] text-[#999999]">
+              {project.oneLineDescription}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-4">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#999999]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </motion.article>
+    </div>
+  );
+}
+
+/* ==========================================================================
    MAIN EXPORT: Projects (3D COVERFLOW ON DESKTOP/TABLET,
    CINEMATIC STACKED VERTICAL SCROLL WITH PROGRESS LINE ON MOBILE)
    ========================================================================== */
@@ -425,29 +556,42 @@ export function Projects(_props: ProjectsProps) {
     restDelta: 0.001,
   });
 
-  // Track active coverflow index on desktop
+  const { scrollYProgress: mobileScrollProgress } = useScroll({
+    target: mobileContainerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const smoothMobileProgress = useSpring(mobileScrollProgress, {
+    stiffness: 160,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  // Track active coverflow index on desktop (synchronized with center card offset)
   useEffect(() => {
     const unsubscribe = smoothProgress.on('change', (latest) => {
       const idx = Math.min(
         COVERFLOW_PROJECTS.length - 1,
-        Math.max(0, Math.floor(latest * COVERFLOW_PROJECTS.length + 0.001))
+        Math.max(0, Math.round(latest * (COVERFLOW_PROJECTS.length - 1)))
       );
       setActiveIndex(idx);
     });
     return () => unsubscribe();
   }, [smoothProgress]);
 
-  // Track active mobile index on scroll
+  // Track active mobile card index on scroll for stacked sticky cards
   useEffect(() => {
     const handleScroll = () => {
       if (!mobileContainerRef.current) return;
       const cards = mobileContainerRef.current.querySelectorAll('article');
+      let frontmostIdx = 0;
       cards.forEach((card, idx) => {
         const rect = card.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.5 && rect.bottom >= window.innerHeight * 0.2) {
-          setMobileActiveIndex(idx);
+        if (rect.top <= window.innerHeight * 0.52) {
+          frontmostIdx = idx;
         }
       });
+      setMobileActiveIndex(frontmostIdx);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -457,157 +601,174 @@ export function Projects(_props: ProjectsProps) {
     <section
       id="works"
       ref={containerRef}
-      className="relative bg-[#050505] py-20 sm:py-28 lg:h-[350vh] lg:py-0"
+      className="relative border-t border-white/10 bg-[#050505] py-20 sm:py-28 md:h-[400vh] md:py-0"
     >
-      {/* Sticky Container for Desktop & Tablet */}
-      <div className="hidden md:flex relative mx-auto max-w-[1320px] px-6 lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] flex-col justify-center overflow-hidden lg:px-10">
-        
-        {/* Section Heading & Progress Indicators */}
-        <div className="flex items-end justify-between gap-6 mb-8 lg:mb-10">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-              className="flex items-center gap-3"
-            >
-              <span className="font-mono text-xs tracking-[0.2em] text-[#FFD600] tabular-nums">
-                03 / SELECTED WORKS
-              </span>
-            </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: EDITORIAL_EASE }}
-              style={{ fontFamily: 'var(--font-cyber)' }}
-              className="mt-3 text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.06] font-extrabold tracking-[0.02em] text-[#FFFFFF] uppercase"
-            >
-              THINGS I&apos;VE <span className="text-[#FFD600]">BUILT.</span>
-            </motion.h2>
-          </div>
-
-          {/* Project Progress Indicators (01 02 03 04 05) */}
-          <div className="flex items-center gap-4 font-mono text-xs tracking-[0.2em]">
-            {COVERFLOW_PROJECTS.map((p, idx) => (
-              <span
-                key={p.id}
-                className={`transition-all duration-300 ${
-                  activeIndex === idx ? 'text-[#FFD600] font-bold text-sm scale-125' : 'text-[#999999]/40'
-                }`}
-              >
-                {p.number}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Premium 3D Spotlight Project Gallery (Desktop & Tablet) */}
-        <div className="relative w-full items-center justify-center h-[520px] lg:h-[560px] perspective-[1600px] overflow-visible flex">
-          {COVERFLOW_PROJECTS.map((project, idx) => {
-            const relativeOffset = useTransform(smoothProgress, (val) => {
-              const currentPos = val * (COVERFLOW_PROJECTS.length - 1);
-              return idx - currentPos;
-            });
-
-            const x = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], ['-125%', '-60%', '0%', '60%', '125%']);
-            const scale = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [0.72, 0.78, 1.02, 0.78, 0.72]);
-            const rotateY = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [20, 14, 0, -14, -20]);
-            const opacity = useTransform(relativeOffset, [-1.8, -1, 0, 1, 1.8], [0.2, 0.6, 1, 0.6, 0.2]);
-            const zIndex = useTransform(relativeOffset, [-1.5, -1, 0, 1, 1.5], [1, 10, 40, 10, 1]);
-
-            const isActive = activeIndex === idx;
-
-            return (
+      {/* Sticky Full-Viewport Container for Desktop & Tablet (prevents bottom clipping) */}
+      <div className="hidden md:flex md:sticky md:top-0 md:h-dvh w-full flex-col justify-center overflow-hidden">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col justify-center px-6 py-6 lg:px-10">
+          
+          {/* Section Heading & Progress Indicators */}
+          <div className="flex items-end justify-between gap-6 mb-6 lg:mb-8">
+            <div>
               <motion.div
-                key={project.id}
-                style={{
-                  x,
-                  scale,
-                  rotateY,
-                  opacity,
-                  zIndex,
-                }}
-                className="absolute top-0 w-[420px] lg:w-[560px] cursor-pointer will-change-transform"
-                onClick={() => setSelectedProject(project)}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+                className="flex items-center gap-3"
               >
-                {/* Subtle Yellow Ambient Lighting behind Active Center Card */}
-                {isActive && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute -inset-6 bg-[#FFD600]/12 blur-3xl rounded-[2.5rem] pointer-events-none -z-10"
-                  />
-                )}
+                <span className="font-mono text-xs tracking-[0.2em] text-[#FFD600] tabular-nums">
+                  03 / SELECTED WORKS
+                </span>
+              </motion.div>
 
-                <div
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 lg:p-8 text-left transition-colors duration-300 shadow-2xl h-[510px] lg:h-[540px] ${
-                    isActive
-                      ? 'border-[#FFD600] shadow-[0_28px_80px_rgba(255,214,0,0.3)]'
-                      : 'border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.8)]'
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: 0.08, ease: EDITORIAL_EASE }}
+                style={{ fontFamily: 'var(--font-cyber)' }}
+                className="mt-2.5 text-[clamp(2rem,3.8vw,3.25rem)] leading-[1.06] font-extrabold tracking-[0.02em] text-[#FFFFFF] uppercase"
+              >
+                THINGS I&apos;VE <span className="text-[#FFD600]">BUILT.</span>
+              </motion.h2>
+            </div>
+
+            {/* Project Progress Indicators (01 02 03 04 05 06) */}
+            <div className="flex items-center gap-4 font-mono text-xs tracking-[0.2em]">
+              {COVERFLOW_PROJECTS.map((p, idx) => (
+                <span
+                  key={p.id}
+                  className={`transition-all duration-300 tabular-nums ${
+                    activeIndex === idx
+                      ? 'text-[#FFD600] font-bold text-sm scale-125'
+                      : 'text-[#999999]/40'
                   }`}
                 >
+                  {p.number}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Premium 3D Spotlight Project Gallery (Desktop & Tablet) */}
+          <div className="relative flex w-full items-center justify-center h-[455px] lg:h-[480px] perspective-[1600px]">
+            {COVERFLOW_PROJECTS.map((project, idx) => {
+              const relativeOffset = useTransform(smoothProgress, (val) => {
+                const currentPos = val * (COVERFLOW_PROJECTS.length - 1);
+                return idx - currentPos;
+              });
+
+              const x = useTransform(
+                relativeOffset,
+                [-3, -2, -1, 0, 1, 2, 3],
+                ['-195%', '-132%', '-66%', '0%', '66%', '132%', '195%']
+              );
+              const scale = useTransform(
+                relativeOffset,
+                [-2, -1, 0, 1, 2],
+                [0.68, 0.8, 1, 0.8, 0.68]
+              );
+              const rotateY = useTransform(
+                relativeOffset,
+                [-2, -1, 0, 1, 2],
+                [22, 14, 0, -14, -22]
+              );
+              // Fade out cards beyond immediate neighbors so inactive cards never stack or ghost
+              const opacity = useTransform(
+                relativeOffset,
+                [-1.4, -1, 0, 1, 1.4],
+                [0, 0.58, 1, 0.58, 0]
+              );
+              const zIndex = useTransform(
+                relativeOffset,
+                [-2, -1, 0, 1, 2],
+                [1, 10, 40, 10, 1]
+              );
+
+              const isActive = activeIndex === idx;
+              const isVisibleNeighbor = Math.abs(idx - activeIndex) <= 1;
+
+              return (
+                <motion.div
+                  key={project.id}
+                  style={{
+                    x,
+                    scale,
+                    rotateY,
+                    opacity,
+                    zIndex,
+                    pointerEvents: isVisibleNeighbor ? 'auto' : 'none',
+                  }}
+                  className="absolute top-1/2 -translate-y-1/2 w-[400px] lg:w-[540px] cursor-pointer will-change-transform"
+                  onClick={() => setSelectedProject(project)}
+                >
+                  {/* Subtle Yellow Ambient Lighting behind Active Center Card */}
                   {isActive && (
-                    <>
-                      <span aria-hidden="true" className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#FFD600]" />
-                      <span aria-hidden="true" className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#FFD600]" />
-                      <span aria-hidden="true" className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#FFD600]" />
-                      <span aria-hidden="true" className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#FFD600]" />
-                    </>
+                    <div
+                      aria-hidden="true"
+                      className="absolute -inset-5 bg-[#FFD600]/12 blur-2xl rounded-[2rem] pointer-events-none -z-10"
+                    />
                   )}
 
-                  <div>
-                    <div className="mb-4 flex items-center justify-between gap-2">
-                      <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2.5 font-mono text-xs font-bold text-[#FFD600] tabular-nums">
-                        {project.number}
-                      </span>
+                  <div
+                    className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-5 lg:p-6 text-left transition-colors duration-300 h-[440px] lg:h-[465px] ${
+                      isActive
+                        ? 'border-[#FFD600] shadow-[0_22px_60px_rgba(255,214,0,0.26)]'
+                        : 'border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.85)]'
+                    }`}
+                  >
+                    {isActive && (
+                      <>
+                        <span aria-hidden="true" className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#FFD600]" />
+                        <span aria-hidden="true" className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#FFD600]" />
+                        <span aria-hidden="true" className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#FFD600]" />
+                        <span aria-hidden="true" className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#FFD600]" />
+                      </>
+                    )}
 
-                      <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300 ${
-                          isActive
-                            ? 'border-[#FFD600] bg-[#FFD600] text-[#050505]'
-                            : 'border-white/15 bg-[#050505] text-[#FFFFFF]'
-                        }`}
-                      >
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </span>
+                    <div>
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2.5 font-mono text-xs font-bold text-[#FFD600] tabular-nums">
+                          {project.number}
+                        </span>
+                      </div>
+
+                      <div className="relative h-[185px] lg:h-[210px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#080808]">
+                        <IllustrativeDashboardMockup project={project} />
+                      </div>
+
+                      <div className="mt-4">
+                        <h3
+                          style={{ fontFamily: 'var(--font-cyber)' }}
+                          className="text-lg lg:text-xl font-bold tracking-[0.03em] text-[#FFFFFF] uppercase truncate"
+                        >
+                          {project.title}
+                        </h3>
+                        <p className="mt-0.5 font-mono text-[11px] lg:text-xs text-[#FFD600] uppercase tracking-wider truncate">
+                          {project.category}
+                        </p>
+                        <p className="mt-2 text-xs sm:text-[13px] leading-[1.6] text-[#999999] line-clamp-2">
+                          {project.oneLineDescription}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#080808]">
-                      <IllustrativeDashboardMockup project={project} />
-                    </div>
-
-                    <div className="mt-5">
-                      <h3
-                        style={{ fontFamily: 'var(--font-cyber)' }}
-                        className="text-xl font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
-                      >
-                        {project.title}
-                      </h3>
-                      <p className="mt-1 font-mono text-xs text-[#FFD600] uppercase tracking-wider">
-                        {project.category}
-                      </p>
-                      <p className="mt-2.5 text-xs sm:text-sm leading-[1.65] text-[#999999] line-clamp-2">
-                        {project.oneLineDescription}
-                      </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[9.5px] font-medium tracking-[0.1em] text-[#999999]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
                   </div>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-4">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#999999]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -635,8 +796,8 @@ export function Projects(_props: ProjectsProps) {
           </div>
         </div>
 
-        {/* Stacked Vertical Project Cards */}
-        <div ref={mobileContainerRef} className="flex-1 space-y-6">
+        {/* Stacked Sticky Vertical Project Cards */}
+        <div ref={mobileContainerRef} className="relative flex-1">
           
           {/* Section Heading for Mobile */}
           <div className="mb-8 pt-2">
@@ -651,63 +812,19 @@ export function Projects(_props: ProjectsProps) {
             </h2>
           </div>
 
-          {COVERFLOW_PROJECTS.map((project, index) => {
-            const isCardActive = mobileActiveIndex === index;
-            return (
-              <motion.article
+          <div className="relative space-y-6">
+            {COVERFLOW_PROJECTS.map((project, index) => (
+              <MobileStickyProjectCard
                 key={project.id}
-                initial={{ opacity: 0, y: 40, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.65, delay: index * 0.08, ease: EDITORIAL_EASE }}
-                onClick={() => setSelectedProject(project)}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[#101010] p-6 cursor-pointer shadow-xl transition-all duration-300 ${
-                  isCardActive ? 'scale-[1.02] border-[#FFD600] shadow-[0_20px_50px_rgba(255,214,0,0.22)]' : 'border-white/10'
-                }`}
-              >
-                <div>
-                  <div className="mb-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex h-6 items-center rounded border border-white/15 bg-[#050505] px-2.5 font-mono text-xs font-bold text-[#FFD600] tabular-nums">
-                      {project.number}
-                    </span>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#050505] text-[#FFFFFF]">
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </div>
-
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#080808]">
-                    <IllustrativeDashboardMockup project={project} />
-                  </div>
-
-                  <div className="mt-5">
-                    <h3
-                      style={{ fontFamily: 'var(--font-cyber)' }}
-                      className="text-xl font-bold tracking-[0.03em] text-[#FFFFFF] uppercase"
-                    >
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs text-[#FFD600] uppercase tracking-wider">
-                      {project.category}
-                    </p>
-                    <p className="mt-2.5 text-xs sm:text-sm leading-[1.65] text-[#999999]">
-                      {project.oneLineDescription}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-4">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-white/10 bg-[#050505] px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-[#999999]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            );
-          })}
+                project={project}
+                index={index}
+                total={COVERFLOW_PROJECTS.length}
+                isCardActive={mobileActiveIndex === index}
+                scrollProgress={smoothMobileProgress}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </div>
         </div>
       </div>
 

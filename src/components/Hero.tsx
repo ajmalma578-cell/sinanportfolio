@@ -12,9 +12,9 @@ interface HeroProps {
 
 const HERO_NAV_ITEMS = [
   { label: 'HOME', href: '#hero' },
-  { label: 'ABOUT', href: '#about' },
   { label: 'EXPERIENCE', href: '#experience' },
   { label: 'PROJECTS', href: '#works' },
+  { label: 'ABOUT', href: '#about' },
   { label: 'CONTACT', href: '#contact' },
 ];
 
@@ -567,7 +567,7 @@ export function Hero({ onExploreWork, onNavigate }: HeroProps) {
           {/* Right: SCROLL TO EXPLORE with animated double-chevron icon */}
           <button
             type="button"
-            onClick={() => navigateTo('#about')}
+            onClick={() => navigateTo('#experience')}
             className="group inline-flex cursor-pointer items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] text-[#555555] uppercase transition-colors duration-150 hover:text-[#FFFFFF] focus-visible:outline-1 focus-visible:outline-[#FFD600] sm:text-[11px]"
           >
             <span>SCROLL TO EXPLORE</span>
