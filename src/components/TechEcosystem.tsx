@@ -890,18 +890,32 @@ export function TechEcosystem() {
           <div className="flex flex-col justify-between gap-2 border-b border-[#FFD600]/25 pb-2.5 sm:flex-row sm:items-end sm:gap-4 sm:pb-3.5">
             <div className="flex items-center justify-between sm:block">
               <div>
-                <div className="flex items-center gap-2 sm:gap-3">
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                  className="flex items-center gap-2 sm:gap-3"
+                >
                   <span className="h-1.5 w-1.5 bg-[#FFD600] shadow-[0_0_8px_#FFD600]" />
                   <span className="font-mono text-[9.5px] font-semibold tracking-[0.2em] text-[#FFD600] uppercase sm:text-[11px] sm:tracking-[0.24em]">
                     02 / TECHNICAL EXPERTISE
                   </span>
-                </div>
+                </motion.div>
 
                 <h2
                   style={{ fontFamily: 'var(--font-cyber)' }}
-                  className="mt-1 text-lg leading-[1.06] font-extrabold tracking-[0.04em] text-[#FFFFFF] uppercase sm:mt-1.5 sm:text-[clamp(1.5rem,2.8vw,2.4rem)]"
+                  className="mt-1 overflow-hidden text-lg leading-[1.06] font-extrabold tracking-[0.04em] text-[#FFFFFF] uppercase sm:mt-1.5 sm:text-[clamp(1.5rem,2.8vw,2.4rem)]"
                 >
-                  MY TECHNICAL <span className="text-[#FFD600]">ARSENAL.</span>
+                  <motion.span
+                    initial={{ y: '108%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
+                    className="block will-change-transform"
+                  >
+                    MY TECHNICAL <span className="text-[#FFD600]">ARSENAL.</span>
+                  </motion.span>
                 </h2>
               </div>
 

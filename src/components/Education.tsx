@@ -1,5 +1,6 @@
+import { motion } from 'motion/react';
 import { PORTFOLIO_DATA } from '../config/portfolio';
-import { Reveal, StaggerContainer, StaggerItem } from './Reveal';
+import { EDITORIAL_EASE, Reveal, StaggerContainer, StaggerItem } from './Reveal';
 
 export function Education() {
   const { education } = PORTFOLIO_DATA;
@@ -24,7 +25,28 @@ export function Education() {
                 </span>
               </div>
               <h2 className="mt-6 font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.08] font-medium tracking-[-0.025em] text-[#FFFFFF]">
-                Academic &amp; Applied Foundations<span className="text-[#FFD600]">.</span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '108%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
+                    className="block will-change-transform"
+                  >
+                    Academic &amp; Applied
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '108%', opacity: 0 }}
+                    whileInView={{ y: '0%', opacity: 1 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.68, delay: 0.18, ease: EDITORIAL_EASE }}
+                    className="block will-change-transform"
+                  >
+                    Foundations<span className="text-[#FFD600]">.</span>
+                  </motion.span>
+                </span>
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-[1.75] text-[#A0A0A0]">
                 Formal computer science principles paired with intensive full-stack Python

@@ -1,5 +1,11 @@
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { ArrowDownToLine, ArrowUpRight } from 'lucide-react';
 import { downloadPortfolioCV } from '../utils/cvGenerator';
 
@@ -15,10 +21,19 @@ const SMOOTH_OUT_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function Hero({ onExploreWork }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [readyToReveal, setReadyToReveal] = useState(() => {
     if (typeof document === 'undefined') return true;
     return !document.querySelector('[aria-label="Portfolio entrance animation"]');
   });
+
+  // Subtle cursor-responsive parallax for the portrait stage
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothPointerX = useSpring(pointerX, { stiffness: 90, damping: 24 });
+  const smoothPointerY = useSpring(pointerY, { stiffness: 90, damping: 24 });
+  const parallaxX = useTransform(smoothPointerX, [-0.5, 0.5], [7, -7]);
+  const parallaxY = useTransform(smoothPointerY, [-0.5, 0.5], [5, -5]);
 
   useEffect(() => {
     if (readyToReveal) return;
@@ -41,7 +56,6 @@ export function Hero({ onExploreWork }: HeroProps) {
 
     observer.observe(document.body, { childList: true, subtree: true });
 
-    // Trigger reveal right as the intro overlay starts its exit fade
     const fallbackTimer = window.setTimeout(() => {
       setReadyToReveal(true);
       observer.disconnect();
@@ -53,30 +67,107 @@ export function Hero({ onExploreWork }: HeroProps) {
     };
   }, [readyToReveal]);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion || !sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    pointerX.set(nx);
+    pointerY.set(ny);
+  };
+
+  const handleMouseLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   const shouldAnimate = readyToReveal && !prefersReducedMotion;
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-[#080706] pt-24 pb-12 text-[#FFFFFF] select-none lg:pt-20 lg:pb-0"
     >
       {/* =====================================================================
           1. HERO PHOTOGRAPHIC SCENE BACKGROUND (Desktop Full Bleed)
-          object-top preserves the headroom above the hair so the fixed Navbar
-          links never collide with the portrait on wide screens.
+          - Subtle scale & opacity entrance on the portrait
+          - Synchronized golden circular arc draw animation
+          - Subtle cursor-responsive parallax
           ===================================================================== */}
-      <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
+      <motion.div
+        style={{
+          x: prefersReducedMotion ? 0 : parallaxX,
+          y: prefersReducedMotion ? 0 : parallaxY,
+        }}
+        initial={
+          prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.035 }
+        }
+        animate={
+          prefersReducedMotion
+            ? { opacity: 1, scale: 1 }
+            : shouldAnimate
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 1.035 }
+        }
+        transition={{
+          duration: 1.15,
+          delay: 0.15,
+          ease: CINEMATIC_MASK_EASE,
+        }}
+        className="pointer-events-none absolute -inset-2 z-0 hidden will-change-transform lg:block"
+      >
         <img
           src={HERO_IMAGE_SRC}
           alt="Mohammed Sinan NA — Python Backend Developer"
           className="h-full w-full object-cover object-top"
         />
+
+        {/* Animated Golden Circular Arc Draw Overlay (traces the portrait's golden ring on entrance) */}
+        {!prefersReducedMotion && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1670 941"
+            preserveAspectRatio="xMidYMin slice"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          >
+            <motion.path
+              d="M 730 555 A 330 330 0 1 1 1368 402"
+              fill="none"
+              stroke="#FFD600"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={
+                shouldAnimate
+                  ? {
+                      pathLength: [0, 1, 1],
+                      opacity: [0, 0.85, 0],
+                    }
+                  : { pathLength: 0, opacity: 0 }
+              }
+              transition={{
+                pathLength: { duration: 1.35, delay: 0.35, ease: SMOOTH_OUT_EASE },
+                opacity: {
+                  duration: 1.85,
+                  delay: 0.35,
+                  times: [0, 0.65, 1],
+                  ease: 'easeInOut',
+                },
+              }}
+              style={{ filter: 'drop-shadow(0 0 12px rgba(255, 214, 0, 0.65))' }}
+            />
+          </svg>
+        )}
+
         {/* Subtle bottom edge blend into the next section (#050505) */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505] to-transparent"
         />
-      </div>
+      </motion.div>
 
       {/* =====================================================================
           2. MAIN HERO CONTENT (Left Typography + CTA Buttons & Mobile Portrait)
@@ -321,8 +412,27 @@ export function Hero({ onExploreWork }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Mobile / Tablet Portrait Stage (< lg) — Focused on the portrait & golden halo arc */}
-        <div className="relative mt-7 aspect-[4/3.6] w-full overflow-hidden rounded-2xl sm:aspect-[16/11] lg:hidden">
+        {/* Mobile / Tablet Portrait Stage (< lg) — Subtle scale & opacity entrance */}
+        <motion.div
+          initial={
+            prefersReducedMotion
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 1.03 }
+          }
+          animate={
+            prefersReducedMotion
+              ? { opacity: 1, scale: 1 }
+              : shouldAnimate
+                ? { opacity: 1, scale: 1 }
+                : { opacity: 0, scale: 1.03 }
+          }
+          transition={{
+            duration: 0.95,
+            delay: 0.35,
+            ease: CINEMATIC_MASK_EASE,
+          }}
+          className="relative mt-7 aspect-[4/3.6] w-full overflow-hidden rounded-2xl sm:aspect-[16/11] lg:hidden"
+        >
           <img
             src={HERO_IMAGE_SRC}
             alt="Mohammed Sinan NA — Python Backend Developer"
@@ -332,7 +442,7 @@ export function Hero({ onExploreWork }: HeroProps) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#050505] to-transparent"
           />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

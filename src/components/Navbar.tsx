@@ -90,12 +90,10 @@ export function Navbar({ onNavigate }: NavbarProps) {
             : 'border-b border-transparent bg-gradient-to-b from-[#050505]/80 via-[#050505]/30 to-transparent py-5 lg:py-6'
         }`}
       >
-        {/* Ultra-fine 1.5px scroll progress hairline */}
+        {/* Global ultra-fine 1.5px cyber-yellow scroll progress hairline */}
         <motion.div
           style={{ scaleX }}
-          className={`pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left bg-[#FFD600] transition-opacity duration-300 ${
-            scrolled ? 'opacity-100' : 'opacity-0'
-          }`}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left bg-[#FFD600] shadow-[0_0_8px_rgba(255,214,0,0.65)]"
         />
 
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 items-center px-6 sm:px-10 md:grid-cols-12 lg:px-14">

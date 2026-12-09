@@ -35,8 +35,66 @@ export interface ProjectItem {
 
 export const COVERFLOW_PROJECTS: ProjectItem[] = [
   {
-    id: 'whatsapp-marketing-platform',
+    id: 'netcon-enterprise-platform',
     number: '01',
+    title: 'NETCON ENTERPRISE',
+    category: 'ENTERPRISE INFRASTRUCTURE & CABLES',
+    oneLineDescription: 'Global leader in manufacturing excellence, reliable UPS systems, network cables and access control solutions.',
+    technologies: ['REACT', 'JAVASCRIPT', 'CSS3'],
+    imageUrl: '/assets/aistudio/Screenshot_2026-12-02_152734_ca2e00ea.png',
+    mockupVariant: 'netcon-enterprise',
+    placeholderOverview:
+      'An enterprise platform built for industrial manufacturing and infrastructure solutions, featuring robust backend data management and high-availability architecture.',
+    placeholderObjective:
+      'Provide structured digital management for enterprise data centers, UPS power systems, and specialized cabling.',
+    placeholderFeatures: [
+      {
+        title: 'Enterprise Data Center Solutions',
+        detail: 'High-availability infrastructure tracking.',
+      },
+      {
+        title: 'Reliable UPS & Cabling Systems',
+        detail: 'Detailed product and specification catalogs.',
+      },
+    ],
+    galleryLabels: [
+      '01 // ENTERPRISE HERO INTERFACE',
+      '02 // DATA CENTER SOLUTIONS',
+    ],
+    demoUrl: 'https://netconenterprise.com/',
+  },
+  {
+    id: 'valence-lab-digital-studio',
+    number: '02',
+    title: 'VALENCE LAB',
+    category: 'DIGITAL SOLUTIONS STUDIO',
+    oneLineDescription: 'Websites, software and digital solutions designed around modern business requirements.',
+    technologies: ['HTML5', 'CSS3', 'JAVASCRIPT'],
+    imageUrl: '/assets/aistudio/Screenshot_2026-12-02_152949_b0b0bab1.png',
+    mockupVariant: 'valence-lab',
+    placeholderOverview:
+      'A professional digital solutions studio platform engineered to showcase software capabilities, services, and client applications.',
+    placeholderObjective:
+      'Deliver high-performance web applications and robust backend services with polished user experiences.',
+    placeholderFeatures: [
+      {
+        title: 'Modern Digital Solutions',
+        detail: 'Custom web architecture and backend services.',
+      },
+      {
+        title: 'Responsive Portfolio & Studio',
+        detail: 'Optimized interactive client portals.',
+      },
+    ],
+    galleryLabels: [
+      '01 // STUDIO HERO INTERFACE',
+      '02 // SERVICES & DIGITAL CAPABILITIES',
+    ],
+    demoUrl: 'https://www.valencelab.in/',
+  },
+  {
+    id: 'whatsapp-marketing-platform',
+    number: '03',
     title: 'WHATSAPP MARKETING PLATFORM',
     category: 'CAMPAIGN AUTOMATION & CLOUD API',
     oneLineDescription: 'A campaign management platform supporting template management, automated messaging, phone validation and dynamic contact grouping.',
@@ -73,7 +131,7 @@ export const COVERFLOW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'document-management-system',
-    number: '02',
+    number: '04',
     title: 'DOCUMENT MANAGEMENT SYSTEM',
     category: 'SECURE REPOSITORY & WORKFLOWS',
     oneLineDescription: 'A secure document storage application featuring dynamic UI components, secure file validation and metadata management.',
@@ -106,7 +164,7 @@ export const COVERFLOW_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ats-cv-screening-system',
-    number: '03',
+    number: '05',
     title: 'ATS CV SCREENING & EVALUATION',
     category: 'AI RECRUITMENT INTELLIGENCE',
     oneLineDescription: 'An ATS system for multi-role CV screening, NLP-based entity extraction and Gemini AI candidate scoring.',
@@ -136,64 +194,6 @@ export const COVERFLOW_PROJECTS: ProjectItem[] = [
       '02 // SKILL MATCH & SUITABLE ROLES',
       '03 // EVALUATION METRICS',
     ],
-  },
-  {
-    id: 'valence-lab-digital-studio',
-    number: '04',
-    title: 'VALENCE LAB',
-    category: 'DIGITAL SOLUTIONS STUDIO',
-    oneLineDescription: 'Websites, software and digital solutions designed around modern business requirements.',
-    technologies: ['HTML5', 'CSS3', 'JAVASCRIPT'],
-    imageUrl: '/assets/aistudio/Screenshot_2026-12-02_152949_b0b0bab1.png',
-    mockupVariant: 'valence-lab',
-    placeholderOverview:
-      'A professional digital solutions studio platform engineered to showcase software capabilities, services, and client applications.',
-    placeholderObjective:
-      'Deliver high-performance web applications and robust backend services with polished user experiences.',
-    placeholderFeatures: [
-      {
-        title: 'Modern Digital Solutions',
-        detail: 'Custom web architecture and backend services.',
-      },
-      {
-        title: 'Responsive Portfolio & Studio',
-        detail: 'Optimized interactive client portals.',
-      },
-    ],
-    galleryLabels: [
-      '01 // STUDIO HERO INTERFACE',
-      '02 // SERVICES & DIGITAL CAPABILITIES',
-    ],
-    demoUrl: 'https://www.valencelab.in/',
-  },
-  {
-    id: 'netcon-enterprise-platform',
-    number: '05',
-    title: 'NETCON ENTERPRISE',
-    category: 'ENTERPRISE INFRASTRUCTURE & CABLES',
-    oneLineDescription: 'Global leader in manufacturing excellence, reliable UPS systems, network cables and access control solutions.',
-    technologies: ['REACT', 'JAVASCRIPT', 'CSS3'],
-    imageUrl: '/assets/aistudio/Screenshot_2026-12-02_152734_ca2e00ea.png',
-    mockupVariant: 'netcon-enterprise',
-    placeholderOverview:
-      'An enterprise platform built for industrial manufacturing and infrastructure solutions, featuring robust backend data management and high-availability architecture.',
-    placeholderObjective:
-      'Provide structured digital management for enterprise data centers, UPS power systems, and specialized cabling.',
-    placeholderFeatures: [
-      {
-        title: 'Enterprise Data Center Solutions',
-        detail: 'High-availability infrastructure tracking.',
-      },
-      {
-        title: 'Reliable UPS & Cabling Systems',
-        detail: 'Detailed product and specification catalogs.',
-      },
-    ],
-    galleryLabels: [
-      '01 // ENTERPRISE HERO INTERFACE',
-      '02 // DATA CENTER SOLUTIONS',
-    ],
-    demoUrl: 'https://netconenterprise.com/',
   },
   {
     id: 'bilomio-brand-platform',
